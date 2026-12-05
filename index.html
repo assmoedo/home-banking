@@ -1,13 +1,12 @@
 <!doctype html>
-<html data-host-mode="light" lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>Object.defineProperty(document, "cookie", {get: function() { return ""; },set: function() {},configurable: false});</script><script type="module">(async()=>{if(typeof FileSystemFileHandle!=="undefined"&&"createWritable"in FileSystemFileHandle.prototype)return;if(!navigator.storage?.getDirectory)return;try{const{createWorker}=await import("https://esm.sh/opfs-worker@1.3.1");const w=await createWorker();class W{constructor(p){this.p=p;this.c=[];this.x=false}write(d){if(this.x)throw new DOMException("closed","InvalidStateError");if(typeof d==="object"&&"type"in d&&!(d instanceof Blob)&&!(d instanceof ArrayBuffer)){if(d.type==="write")this.c.push(d.data);else if(d.type==="truncate")this.c=[];return}this.c.push(d)}async close(){if(this.x)return;const b=new Blob(this.c);await w.writeFile(this.p,new Uint8Array(await b.arrayBuffer()));this.x=true;this.c=[]}abort(){this.x=true;this.c=[]}}const pF=(h,p)=>new Proxy(h,{get:(t,k)=>k==="createWritable"?async()=>new W(p):typeof t[k]==="function"?t[k].bind(t):t[k]});const pD=(h,p)=>new Proxy(h,{get:(t,k)=>{if(k==="getFileHandle")return async(n,o)=>pF(await t.getFileHandle(n,o),(p+"/"+n).replace(/[/]+/g,"/"));if(k==="getDirectoryHandle")return async(n,o)=>pD(await t.getDirectoryHandle(n,o),(p+"/"+n).replace(/[/]+/g,"/"));return typeof t[k]==="function"?t[k].bind(t):t[k]}});const og=navigator.storage.getDirectory.bind(navigator.storage);navigator.storage.getDirectory=async function(){return pD(await og.call(this),"/")};}catch(e){console.warn("[OPFS]",e)}})();</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><style>:root { --host-bg: rgb(250, 248, 243); --host-fg: rgb(27, 25, 19); --host-fg-muted: rgb(78, 74, 63); --host-card: rgb(255, 254, 250); --host-card-fg: rgb(27, 25, 19); --host-input: rgb(255, 254, 250); --host-muted: rgba(0, 0, 0, 0.04); --host-border: rgba(0, 0, 0, 0.08); --host-border-hover: rgba(0, 0, 0, 0.14); --host-primary: rgb(18, 92, 161); --host-secondary: rgba(0, 0, 0, 0.04); --host-secondary-fg: rgb(27, 25, 19); --host-success: #22c55e; --host-error: #ef4444; } * { box-sizing: border-box; margin: 0; padding: 0; } :root, html, body { width: 100%; max-width: 100%; height: auto; overflow-x: hidden; overflow-y: visible; background: transparent; font-family: Inter, system-ui, -apple-system, sans-serif; } #sandbox-content { width: 100%; } @media (max-width: 640px) { :where(#sandbox-content svg, #sandbox-content img) { max-width: 100%; height: auto; } } </style><link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Galicia%22%2C%22short_name%22%3A%22Galicia%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23ffffff%22%2C%22theme_color%22%3A%22%23F36B21%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2522http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2522%2520viewBox%253D%25220%25200%2520100%2520100%2522%253E%253Crect%2520width%253D%2522100%2522%2520height%253D%2522100%2522%2520rx%253D%252223%2522%2520fill%253D%2522%2523F36B21%2522%252F%253E%253Cg%2520fill%253D%2522%2523fff%2522%2520transform%253D%2522translate(26%252C18)%2520scale(2)%2522%253E%253Ccircle%2520cx%253D%252212%2522%2520cy%253D%25223.6%2522%2520r%253D%25222.5%2522%252F%253E%253Cpath%2520d%253D%2522M12%25207.2%252014.5%252011.4%252013.3%252022.5%252012%252031.4%252010.7%252022.5%25209.5%252011.4Z%2522%252F%253E%253Crect%2520x%253D%25223.6%2522%2520y%253D%25229.6%2522%2520width%253D%252216.8%2522%2520height%253D%25223.2%2522%2520rx%253D%25221.6%2522%252F%253E%253Ccircle%2520cx%253D%25224.3%2522%2520cy%253D%252211.2%2522%2520r%253D%25222%2522%252F%253E%253Ccircle%2520cx%253D%252219.7%2522%2520cy%253D%252211.2%2522%2520r%253D%25222%2522%252F%253E%253C%252Fg%253E%253C%252Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D"></head><body><div id="sandbox-content">
-<meta charset="utf-8">
+<html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F36B21">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Galicia">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link id="fav" rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2223%22%20fill%3D%22%23F36B21%22%2F%3E%3Cg%20fill%3D%22%23fff%22%20transform%3D%22translate(26%2C18)%20scale(2)%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%223.6%22%20r%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M12%207.2%2014.5%2011.4%2013.3%2022.5%2012%2031.4%2010.7%2022.5%209.5%2011.4Z%22%2F%3E%3Crect%20x%3D%223.6%22%20y%3D%229.6%22%20width%3D%2216.8%22%20height%3D%223.2%22%20rx%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%224.3%22%20cy%3D%2211.2%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2219.7%22%20cy%3D%2211.2%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
-<link id="ati" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2223%22%20fill%3D%22%23F36B21%22%2F%3E%3Cg%20fill%3D%22%23fff%22%20transform%3D%22translate(26%2C18)%20scale(2)%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%223.6%22%20r%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M12%207.2%2014.5%2011.4%2013.3%2022.5%2012%2031.4%2010.7%2022.5%209.5%2011.4Z%22%2F%3E%3Crect%20x%3D%223.6%22%20y%3D%229.6%22%20width%3D%2216.8%22%20height%3D%223.2%22%20rx%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%224.3%22%20cy%3D%2211.2%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2219.7%22%20cy%3D%2211.2%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link id="fav" rel="icon">
+<link id="ati" rel="apple-touch-icon">
 <title>Home banking — Milena Florencia Quiros</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap');
@@ -18,12 +17,11 @@ body{margin:0;background:#fff;font-family:-apple-system,BlinkMacSystemFont,"Sego
 @media(min-width:600px){body{background:#E9ECEA}.app{max-width:430px;box-shadow:0 0 50px rgba(0,0,0,.13)}}
 .hd{background:linear-gradient(165deg,#FF7A22,#D94E08);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 18px;border-radius:0 0 20px 20px;flex:0 0 auto}
 .r1{display:flex;align-items:center;gap:10px}
-.lg{display:flex;align-items:center;gap:8px;color:#fff}
+.lg{display:flex;align-items:center;gap:8px;color:#fff;cursor:pointer}
 .disc{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:0 0 auto;box-shadow:0 1px 3px rgba(0,0,0,.14)}
 .disc svg{width:15px;height:20px;fill:var(--or)}
 .lg span{font-family:"Poppins",-apple-system,sans-serif;font-size:24px;font-weight:600;letter-spacing:-1px;line-height:1;padding-top:2px}
-.chip{margin-left:auto;display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:20px;padding:5px 10px;font:inherit;font-size:10.5px;cursor:pointer}
-.bell{position:relative;background:none;border:0;color:#fff;padding:2px;display:grid;place-items:center;cursor:pointer}
+.bell{position:relative;margin-left:auto;background:none;border:0;color:#fff;padding:2px;display:grid;place-items:center;cursor:pointer}
 .bdg{position:absolute;top:-4px;right:-6px;background:#151718;font-size:9px;font-weight:600;padding:1px 4px;border-radius:9px}
 .r2{display:flex;align-items:center;gap:11px;margin-top:12px}
 .av{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.5);color:#fff;font-weight:600;font-size:16px;cursor:pointer;flex:0 0 auto}
@@ -141,22 +139,22 @@ h2{font-size:17px;margin:2px 0 14px}
 .tt.on{opacity:1;transform:translate(-50%,0)}
 textarea.code{width:100%;height:190px;border:1px solid var(--ln);border-radius:10px;padding:9px;font-family:ui-monospace,monospace;font-size:10px;line-height:1.4;background:#FAFBFA;resize:vertical}
 [hidden]{display:none!important}
-</style>
+</style></head><body>
 <svg style="display:none">
  <symbol id="espada" viewBox="0 0 24 32">
-  <circle cx="12" cy="3.6" r="2.5"></circle>
-  <path d="M12 7.2 14.5 11.4 13.3 22.5 12 31.4 10.7 22.5 9.5 11.4Z"></path>
-  <rect x="3.6" y="9.6" width="16.8" height="3.2" rx="1.6"></rect>
-  <circle cx="4.3" cy="11.2" r="2"></circle>
-  <circle cx="19.7" cy="11.2" r="2"></circle>
+  <circle cx="12" cy="3.6" r="2.5"/>
+  <path d="M12 7.2 14.5 11.4 13.3 22.5 12 31.4 10.7 22.5 9.5 11.4Z"/>
+  <rect x="3.6" y="9.6" width="16.8" height="3.2" rx="1.6"/>
+  <circle cx="4.3" cy="11.2" r="2"/>
+  <circle cx="19.7" cy="11.2" r="2"/>
  </symbol>
 </svg>
 <div class="app">
 <header class="hd">
- <div class="r1"><div class="lg"><span class="disc"><svg><use href="#espada"></use></svg></span><span>galicia</span></div>
-  <button class="chip" data-a="code"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M4 21h16"></path></svg>código</button>
+ <div class="r1">
+  <div class="lg" data-a="code"><span class="disc"><svg><use href="#espada"/></svg></span><span>galicia</span></div>
   <button class="bell" data-a="notifs" aria-label="Notificaciones">
-   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10.3 21a2 2 0 0 0 3.4 0"></path></svg>
+   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>
    <span class="bdg">8</span></button></div>
  <div class="r2"><button class="av" data-a="perfil">M</button>
   <div><div class="nm">Hola, Milena</div><div class="sb">Bienvenida a tu home banking</div></div></div>
@@ -167,80 +165,80 @@ textarea.code{width:100%;height:190px;border:1px solid var(--ln);border-radius:1
   <div class="cd">
    <div class="tr"><span>CA $ ··· 1999-9</span>
     <button class="ey" data-a="eye" aria-label="Ocultar saldo">
-     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"></path><circle cx="12" cy="12" r="2.6"></circle></svg></button></div>
+     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg></button></div>
    <div class="mn" id="bal">$ 1.425.557<sup>,35</sup></div>
    <div class="cs">Caja de ahorro en pesos · Milena · disponible</div>
   </div>
 
   <div class="qs">
    <button class="q" data-a="transfer"><span class="qi">
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg></span><span>Transferir<br>dinero</span></button>
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></span><span>Transferir<br>dinero</span></button>
    <button class="q" data-a="deposit"><span class="qi"><span class="nw">NUEVO</span>
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></span><span>Ingresar<br>dinero</span></button>
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span><span>Ingresar<br>dinero</span></button>
    <button class="q" data-a="cash"><span class="qi">
-    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="6.5" width="20" height="11" rx="2"></rect><circle cx="12" cy="12" r="2.4"></circle><path d="M5.5 12h.01M18.5 12h.01" stroke-linecap="round" stroke-width="2.4"></path></svg></span><span>Extraer<br>efectivo</span></button>
+    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="6.5" width="20" height="11" rx="2"/><circle cx="12" cy="12" r="2.4"/><path d="M5.5 12h.01M18.5 12h.01" stroke-linecap="round" stroke-width="2.4"/></svg></span><span>Extraer<br>efectivo</span></button>
    <button class="q" data-a="cbu"><span class="qi">
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8.5" y="3" width="12" height="15" rx="2.5"></rect><path d="M3.5 7v12.5A1.5 1.5 0 0 0 5 21h10"></path></svg></span><span>Copiar<br>CBU</span></button>
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8.5" y="3" width="12" height="15" rx="2.5"/><path d="M3.5 7v12.5A1.5 1.5 0 0 0 5 21h10"/></svg></span><span>Copiar<br>CBU</span></button>
   </div>
 
   <div class="pm">
    <p><b>Ahora podés invertir en Fima Premium hasta las 00h.</b><br><button data-a="invertir">Invertir</button></p>
-   <div class="pmi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></div>
+   <div class="pmi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
   </div>
 
   <div class="st">
    <button class="stb" data-a="card" data-i="1"><span>Tu resumen está listo</span>
-    <span class="sb2"><span class="num">0997</span><span class="mc"><i></i><i></i></span></span></button>
+    <span class="sb2"><span class="num">0997</span><span class="vs">VISA</span></span></button>
    <button class="stb" data-a="card" data-i="2"><span>Tu resumen está listo</span>
-    <span class="sb2"><span class="num">3318</span><span class="vs">VISA</span></span></button>
+    <span class="sb2"><span class="num">3318</span><span class="mc"><i></i><i></i></span></span></button>
   </div>
 
   <div class="sh">
-   <button class="s" data-a="invertir"><span class="sc"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7"></path></svg></span><span>Suscribir /<br>Rescatar</span></button>
-   <button class="s" data-a="pagar"><span class="sc"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg></span><span>Pagar<br>servicios</span></button>
-   <button class="s" data-a="token"><span class="sc"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7.5" cy="12" r="3.6"></circle><path d="M11.1 12h9.4M17.5 12v3M14.5 12v2.2"></path></svg></span><span>Ver Token<br>Galicia</span></button>
-   <button class="s" data-a="mas"><span class="sc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="2"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="2"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="2"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="2"></rect></svg></span><span>Más<br>accesos</span></button>
+   <button class="s" data-a="invertir"><span class="sc"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7"/></svg></span><span>Suscribir /<br>Rescatar</span></button>
+   <button class="s" data-a="pagar"><span class="sc"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><span>Pagar<br>servicios</span></button>
+   <button class="s" data-a="token"><span class="sc"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7.5" cy="12" r="3.6"/><path d="M11.1 12h9.4M17.5 12v3M14.5 12v2.2"/></svg></span><span>Ver Token<br>Galicia</span></button>
+   <button class="s" data-a="mas"><span class="sc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><span>Más<br>accesos</span></button>
   </div>
 
   <div class="sec"><h3>Últimos movimientos</h3><button data-a="tab" data-t="movs">Ver todos</button></div>
-  <div class="mv"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="5" width="19" height="14" rx="3"></rect><path d="M2.5 10h19"></path></svg></span>
+  <div class="mv"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/></svg></span>
    <div class="mt"><b>Coto</b><small>Hoy 18:22</small></div><span class="ma">− $ 801.843,00</span></div>
-  <div class="mv"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg></span>
+  <div class="mv"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></span>
    <div class="mt"><b>Acreditación</b><small>Hoy 08:12</small></div><span class="ma in">+ $ 1.280.000,00</span></div>
 
   <div class="hp">
-   <svg width="24" height="20" viewBox="0 0 26 22" fill="none" stroke="#C9CFCC" stroke-width="1.6"><rect x="1" y="1" width="24" height="14" rx="3"></rect><path d="M9 15v5l5-5"></path></svg>
+   <svg width="24" height="20" viewBox="0 0 26 22" fill="none" stroke="#C9CFCC" stroke-width="1.6"><rect x="1" y="1" width="24" height="14" rx="3"/><path d="M9 15v5l5-5"/></svg>
    <p>Si tenés dudas, contactanos</p><button data-a="contacto">Ir</button>
   </div>
  </section>
 
- <section id="movs" hidden="">
+ <section id="movs" hidden>
   <h2>Movimientos</h2>
   <div class="dl">Hoy</div>
-  <div class="mv"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="5" width="19" height="14" rx="3"></rect><path d="M2.5 10h19"></path></svg></span>
+  <div class="mv"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/></svg></span>
    <div class="mt"><b>Coto</b><small>Hoy 18:22</small></div><span class="ma">− $ 801.843,00</span></div>
-  <div class="mv"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg></span>
+  <div class="mv"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></span>
    <div class="mt"><b>Acreditación</b><small>Hoy 08:12</small></div><span class="ma in">+ $ 1.280.000,00</span></div>
   <div class="dl">Ayer</div>
-  <div class="mv"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></span>
+  <div class="mv"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span>
    <div class="mt"><b>Transferencia a Lucía R.</b><small>Ayer 19:02</small></div><span class="ma">− $ 85.000,00</span></div>
-  <div class="mv"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg></span>
+  <div class="mv"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></span>
    <div class="mt"><b>Fima Premium — rescate</b><small>Ayer 11:30</small></div><span class="ma in">+ $ 120.400,00</span></div>
   <div class="dl">02/12</div>
-  <div class="mv"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg></span>
+  <div class="mv"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>
    <div class="mt"><b>Edenor — servicios</b><small>02/12 10:05</small></div><span class="ma">− $ 18.900,00</span></div>
  </section>
 
- <section id="cards" hidden="">
+ <section id="cards" hidden>
   <h2>Tarjetas</h2>
   <div class="cc" id="cc1">
-   <div class="tr" style="color:#fff"><small>Mastercard · ARS</small><small id="st1">Activa</small></div>
+   <div class="tr" style="color:#fff"><small>Visa · ARS</small><small id="st1">Activa</small></div>
    <div class="n">•••• •••• •••• 0997</div>
    <small>Resumen: $ 385.900,00 · vence 12/12</small>
    <div class="cb"><button class="m2" data-a="card" data-i="1">Ver tarjeta</button><button data-a="resumen" data-i="1">Resumen</button><button data-a="freeze" data-i="1">Congelar</button></div>
   </div>
   <div class="cc" id="cc2">
-   <div class="tr" style="color:#fff"><small>Visa · ARS</small><small id="st2">Activa</small></div>
+   <div class="tr" style="color:#fff"><small>Mastercard · ARS</small><small id="st2">Activa</small></div>
    <div class="n">•••• •••• •••• 3318</div>
    <small>Resumen: $ 214.300,00 · vence 15/12</small>
    <div class="cb"><button class="m2" data-a="card" data-i="2">Ver tarjeta</button><button data-a="resumen" data-i="2">Resumen</button><button data-a="freeze" data-i="2">Congelar</button></div>
@@ -249,9 +247,9 @@ textarea.code{width:100%;height:190px;border:1px solid var(--ln);border-radius:1
 </main>
 
 <nav class="tb">
- <button class="on" data-t="home" data-a="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5.5 9.5V20h13V9.5"></path></svg><span>Inicio</span></button>
- <button data-t="movs" data-a="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3"></path><path d="M20 16H7l3 3"></path></svg><span>Movimientos</span></button>
- <button data-t="cards" data-a="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"></rect><path d="M2.5 10h19"></path></svg><span>Tarjetas</span></button>
+ <button class="on" data-t="home" data-a="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg><span>Inicio</span></button>
+ <button data-t="movs" data-a="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg><span>Movimientos</span></button>
+ <button data-t="cards" data-a="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/></svg><span>Tarjetas</span></button>
 </nav>
 
 <div class="ov" id="ov"><div class="sheet" id="sh"></div></div>
@@ -266,7 +264,7 @@ document.getElementById('ati').href=ICO;
 var mf={name:'Galicia',short_name:'Galicia',start_url:'.',display:'standalone',background_color:'#ffffff',theme_color:'#F36B21',icons:[{src:ICO,sizes:'512x512',type:'image/svg+xml',purpose:'any maskable'}]};
 var ml=document.createElement('link');ml.rel='manifest';ml.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(mf));document.head.appendChild(ml);
 var SRC='<!doctype html>\n'+document.documentElement.outerHTML;
-var D={1:{b:'Mastercard',n:'4338 3000 0855 0997',e:'07/30',c:'788',t:'385.900,00'},2:{b:'Visa',n:'4023 6900 1122 3318',e:'04/29',c:'412',t:'214.300,00'}};
+var D={1:{b:'Visa',n:'4338 3000 0855 0997',e:'07/30',c:'788',t:'385.900,00'},2:{b:'Mastercard',n:'4023 6900 1122 3318',e:'04/29',c:'412',t:'214.300,00'}};
 var tt=document.getElementById('tt'),ov=document.getElementById('ov'),sh=document.getElementById('sh');
 function toast(m){tt.textContent=m;tt.classList.add('on');clearTimeout(window.k);window.k=setTimeout(function(){tt.classList.remove('on')},2000)}
 function openS(h){sh.innerHTML=h;ov.classList.add('on');sh.scrollTop=0}
@@ -308,14 +306,14 @@ function doTransfer(){
 }
 function tokenCode(){return String(Math.floor(100000+Math.random()*900000))}
 function card(i){
- var d=D[i],mk=i===1?'<span class="fm"><i></i><i></i></span>':'<span class="fmr">VISA</span>';
+ var d=D[i],mk=i===1?'<span class="fmr">VISA</span>':'<span class="fm"><i></i><i></i></span>';
  openS(head('Tarjeta '+d.b)+
  '<div class="fw"><div class="fc" id="fc">'+
   '<div class="fa"><div class="fr"><span class="flg"><span class="disc"><svg><use href="#espada"/></svg></span>galicia</span>'+mk+'</div><span class="chp"></span>'+
    '<div class="pn">'+d.n+'</div>'+
    '<div class="fr b"><div><small>Titular</small><b>MILENA FLORENCIA QUIROS</b></div><div><small>Vence</small><b>'+d.e+'</b></div></div></div>'+
   '<div class="fa bk"><div class="strp"></div><div class="sg">'+d.c+'</div><small class="sgl">Código de seguridad</small>'+
-   '<div class="fr"><span class="flg" style="font-size:12px"><span class="disc"><svg><use href="#espada"/></svg></span>galicia</span><small style="font-size:9px">4338 · '+d.b+'</small></div></div>'+
+   '<div class="fr"><span class="flg" style="font-size:12px"><span class="disc"><svg><use href="#espada"/></svg></span>galicia</span><small style="font-size:9px">'+d.n.slice(0,4)+' · '+d.b+'</small></div></div>'+
  '</div></div>'+
  '<button class="cta" data-a="flip">Ver dorso</button>'+
  '<button class="gh" data-a="copypan" data-p="'+d.n.replace(/ /g,'')+'">Copiar número</button>'+
@@ -358,4 +356,5 @@ document.addEventListener('click',function(e){
  if(a==='dl'){var b2=new Blob([SRC],{type:'text/html'}),u=URL.createObjectURL(b2),an=document.createElement('a');an.href=u;an.download='index.html';document.body.appendChild(an);an.click();an.remove();toast('Si no baja, usá Seleccionar todo');return}
 });
 ov.onclick=function(e){if(e.target.id==='ov')closeS()};
-</script></div></body></html>
+</script>
+</body></html>
