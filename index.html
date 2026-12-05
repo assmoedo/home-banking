@@ -202,9 +202,9 @@ textarea.code{width:100%;height:190px;border:1px solid var(--ln);border-radius:1
 
   <div class="sec"><h3>Últimos movimientos</h3><button data-a="tab" data-t="movs">Ver todos</button></div>
   <div class="mv"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/></svg></span>
-   <div class="mt"><b>Coto</b><small>Hoy 18:22</small></div><span class="ma">− $ 801.843,00</span></div>
+   <div class="mt"><b>Coto</b><small>04/12 23:58</small></div><span class="ma">− $ 801.843,00</span></div>
   <div class="mv"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></span>
-   <div class="mt"><b>Acreditación</b><small>Hoy 08:12</small></div><span class="ma in">+ $ 1.280.000,00</span></div>
+   <div class="mt"><b>Acreditación</b><small>04/12 08:12</small></div><span class="ma in">+ $ 1.280.000,00</span></div>
 
   <div class="hp">
    <svg width="24" height="20" viewBox="0 0 26 22" fill="none" stroke="#C9CFCC" stroke-width="1.6"><rect x="1" y="1" width="24" height="14" rx="3"/><path d="M9 15v5l5-5"/></svg>
@@ -214,16 +214,16 @@ textarea.code{width:100%;height:190px;border:1px solid var(--ln);border-radius:1
 
  <section id="movs" hidden>
   <h2>Movimientos</h2>
-  <div class="dl">Hoy</div>
+  <div class="dl">04/12</div>
   <div class="mv"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/></svg></span>
-   <div class="mt"><b>Coto</b><small>Hoy 18:22</small></div><span class="ma">− $ 801.843,00</span></div>
+   <div class="mt"><b>Coto</b><small>04/12 23:58</small></div><span class="ma">− $ 801.843,00</span></div>
   <div class="mv"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></span>
-   <div class="mt"><b>Acreditación</b><small>Hoy 08:12</small></div><span class="ma in">+ $ 1.280.000,00</span></div>
-  <div class="dl">Ayer</div>
+   <div class="mt"><b>Acreditación</b><small>04/12 08:12</small></div><span class="ma in">+ $ 1.280.000,00</span></div>
+  <div class="dl">03/12</div>
   <div class="mv"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span>
-   <div class="mt"><b>Transferencia a Lucía R.</b><small>Ayer 19:02</small></div><span class="ma">− $ 85.000,00</span></div>
+   <div class="mt"><b>Transferencia a Lucía R.</b><small>03/12 19:02</small></div><span class="ma">− $ 85.000,00</span></div>
   <div class="mv"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></span>
-   <div class="mt"><b>Fima Premium — rescate</b><small>Ayer 11:30</small></div><span class="ma in">+ $ 120.400,00</span></div>
+   <div class="mt"><b>Fima Premium — rescate</b><small>03/12 11:30</small></div><span class="ma in">+ $ 120.400,00</span></div>
   <div class="dl">02/12</div>
   <div class="mv"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>
    <div class="mt"><b>Edenor — servicios</b><small>02/12 10:05</small></div><span class="ma">− $ 18.900,00</span></div>
@@ -341,7 +341,7 @@ document.addEventListener('click',function(e){
   '<div class="sum"><div><span>Total a pagar</span><span>$ '+d2.t+'</span></div><div><span>Vencimiento</span><span>12/12</span></div><div><span>Pago mínimo</span><span>$ 46.308,00</span></div><div><span>Límite disponible</span><span>$ 514.100,00</span></div></div>'+
   '<button class="cta" data-a="close">Pagar resumen</button><button class="gh" data-a="close">Cerrar</button>');return}
  if(a==='notifs'){openS(head('Notificaciones')+
-  [['Consumo con tarjeta 0997','Hoy 18:22 · $ 801.843,00 en Coto'],['Acreditación recibida','Hoy 08:12 · cuenta CA $ 1999-9'],['Tu resumen está listo','Ayer · vence 12/12'],['Token Galicia activo','28/11'],['Nuevo destinatario agendado','23/11 · Lucía R.'],['Cambio de clave exitoso','20/11']].map(function(n){return '<div class="nf"><span class="dot"></span><div><b>'+n[0]+'</b><small>'+n[1]+'</small></div></div>'}).join('')+
+  [['Consumo con tarjeta 0997','04/12 23:58 · $ 801.843,00 en Coto'],['Acreditación recibida','04/12 08:12 · cuenta CA $ 1999-9'],['Tu resumen está listo','03/12 · vence 12/12'],['Token Galicia activo','28/11'],['Nuevo destinatario agendado','23/11 · Lucía R.'],['Cambio de clave exitoso','20/11']].map(function(n){return '<div class="nf"><span class="dot"></span><div><b>'+n[0]+'</b><small>'+n[1]+'</small></div></div>'}).join('')+
   '<button class="gh" data-a="close">Cerrar</button>');return}
  if(a==='perfil'){openS(head('Mi perfil')+'<p style="font-size:12.5px;color:#6E7673;line-height:1.6;margin:0">Milena Florencia Quiros<br>CUIT 27-33111222-4<br>Cliente desde 2019</p><button class="cta" data-a="close">Cerrar</button>');return}
  if(a==='token'){openS(head('Token Galicia')+'<div class="tk"><p style="font-size:11.5px;color:#6E7673;margin:0">Código de un uso</p><div class="code">'+tokenCode()+'</div><div class="bar"><i></i></div><p style="font-size:10.5px;color:#6E7673">Válido 30 segundos</p></div><button class="gh" data-a="token">Generar otro</button>');return}
