@@ -1,0 +1,326 @@
+<!doctype html>
+<html data-host-mode="light" lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>Object.defineProperty(document, "cookie", {get: function() { return ""; },set: function() {},configurable: false});</script><script type="module">(async()=>{if(typeof FileSystemFileHandle!=="undefined"&&"createWritable"in FileSystemFileHandle.prototype)return;if(!navigator.storage?.getDirectory)return;try{const{createWorker}=await import("https://esm.sh/opfs-worker@1.3.1");const w=await createWorker();class W{constructor(p){this.p=p;this.c=[];this.x=false}write(d){if(this.x)throw new DOMException("closed","InvalidStateError");if(typeof d==="object"&&"type"in d&&!(d instanceof Blob)&&!(d instanceof ArrayBuffer)){if(d.type==="write")this.c.push(d.data);else if(d.type==="truncate")this.c=[];return}this.c.push(d)}async close(){if(this.x)return;const b=new Blob(this.c);await w.writeFile(this.p,new Uint8Array(await b.arrayBuffer()));this.x=true;this.c=[]}abort(){this.x=true;this.c=[]}}const pF=(h,p)=>new Proxy(h,{get:(t,k)=>k==="createWritable"?async()=>new W(p):typeof t[k]==="function"?t[k].bind(t):t[k]});const pD=(h,p)=>new Proxy(h,{get:(t,k)=>{if(k==="getFileHandle")return async(n,o)=>pF(await t.getFileHandle(n,o),(p+"/"+n).replace(/[/]+/g,"/"));if(k==="getDirectoryHandle")return async(n,o)=>pD(await t.getDirectoryHandle(n,o),(p+"/"+n).replace(/[/]+/g,"/"));return typeof t[k]==="function"?t[k].bind(t):t[k]}});const og=navigator.storage.getDirectory.bind(navigator.storage);navigator.storage.getDirectory=async function(){return pD(await og.call(this),"/")};}catch(e){console.warn("[OPFS]",e)}})();</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><style>:root { --host-bg: rgb(250, 248, 243); --host-fg: rgb(27, 25, 19); --host-fg-muted: rgb(78, 74, 63); --host-card: rgb(255, 254, 250); --host-card-fg: rgb(27, 25, 19); --host-input: rgb(255, 254, 250); --host-muted: rgba(0, 0, 0, 0.04); --host-border: rgba(0, 0, 0, 0.08); --host-border-hover: rgba(0, 0, 0, 0.14); --host-primary: rgb(18, 92, 161); --host-secondary: rgba(0, 0, 0, 0.04); --host-secondary-fg: rgb(27, 25, 19); --host-success: #22c55e; --host-error: #ef4444; } * { box-sizing: border-box; margin: 0; padding: 0; } :root, html, body { width: 100%; max-width: 100%; height: auto; overflow-x: hidden; overflow-y: visible; background: transparent; font-family: Inter, system-ui, -apple-system, sans-serif; } #sandbox-content { width: 100%; } @media (max-width: 640px) { :where(#sandbox-content svg, #sandbox-content img) { max-width: 100%; height: auto; } } </style></head><body><div id="sandbox-content">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F36B21">
+<title>Home banking — Milena Florencia Quiros</title>
+<style>
+:root{--or:#F36B21;--or2:#D9540F;--orL:#FFF1E8;--ink:#1A1D1B;--mut:#6E7673;--ln:#EDEFEE;--ok:#12855A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#E9ECEA;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;color:var(--ink);display:flex;justify-content:center;min-height:100dvh}
+.app{position:relative;width:100%;max-width:420px;min-height:100dvh;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:481px){.app{box-shadow:0 0 50px rgba(0,0,0,.13)}}
+.hd{background:linear-gradient(160deg,#FF7A22,#D94E08);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 18px 16px;border-radius:0 0 22px 22px;flex:0 0 auto}
+.r1{display:flex;justify-content:space-between;align-items:center}
+.lg{font-size:24px;font-weight:800;letter-spacing:-1.2px}
+.bell{position:relative;background:none;border:0;color:#fff;padding:2px;display:grid;place-items:center;cursor:pointer}
+.bdg{position:absolute;top:-4px;right:-5px;background:#151718;font-size:9px;font-weight:600;padding:1px 4px;border-radius:9px}
+.r2{display:flex;align-items:center;gap:10px;margin-top:8px}
+.av{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.5);color:#fff;font-weight:600;font-size:15px;cursor:pointer}
+.nm{font-size:17px;font-weight:600;line-height:1.2}
+.sb{font-size:10.5px;opacity:.85}
+main{flex:1;overflow-y:auto;padding:14px 16px 18px}
+main::-webkit-scrollbar{display:none}
+.cd{border:1px solid var(--ln);border-radius:16px;padding:13px 14px;box-shadow:0 3px 12px rgba(0,0,0,.04)}
+.tr{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--mut)}
+.ey{background:none;border:0;color:var(--or);padding:2px;display:grid;place-items:center;cursor:pointer}
+.mn{font-size:29px;font-weight:600;margin:4px 0 3px;letter-spacing:-.6px}
+.mn sup{font-size:16px;font-weight:500}
+.cs{font-size:10.5px;color:var(--mut)}
+.qs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 0 18px}
+.q{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;font:inherit;font-size:10.5px;line-height:1.25;text-align:center;padding:0;color:var(--ink)}
+.qi{width:52px;height:52px;border-radius:14px;background:var(--orL);color:var(--or2);display:grid;place-items:center;position:relative;transition:transform .1s}
+.q:active .qi{transform:scale(.94)}
+.nw{position:absolute;top:-7px;background:var(--or);color:#fff;font-size:7px;font-weight:700;padding:2px 4px;border-radius:3px;letter-spacing:.03em}
+.pm{display:flex;gap:10px;align-items:center;background:#F8F2EC;border-radius:14px;padding:12px 13px;margin-bottom:16px}
+.pm p{margin:0;font-size:12px;line-height:1.35;flex:1}
+.pm b{font-weight:600}
+.pm button{background:none;border:0;color:var(--or2);font:inherit;font-size:12px;font-weight:500;padding:2px 0 0;cursor:pointer}
+.pmi{width:36px;height:44px;border:1.5px solid var(--or2);border-radius:6px;display:grid;place-items:center;color:var(--or2);flex:0 0 auto}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.stb{border:0;cursor:pointer;text-align:left;font:inherit;color:#fff;background:linear-gradient(150deg,#F4732A,#E04E10);border-radius:14px;padding:12px;min-height:94px;display:flex;flex-direction:column;justify-content:space-between}
+.stb:active{filter:brightness(.95)}
+.stb span:first-child{font-size:10.5px;opacity:.95;line-height:1.3}
+.sb2{display:flex;justify-content:space-between;align-items:flex-end;font-size:14px;font-weight:500}
+.mc{display:flex}.mc i{width:13px;height:13px;border-radius:50%;background:#fff;opacity:.92;display:block}
+.mc i+i{margin-left:-5px;opacity:.55}
+.sh{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:18px}
+.s{border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;font:inherit;font-size:9.5px;color:var(--mut);line-height:1.2;text-align:center;padding:0}
+.sc{width:46px;height:46px;border:1px solid var(--ln);border-radius:50%;display:grid;place-items:center;color:var(--or2)}
+.hp{display:flex;gap:10px;align-items:center;border:1px solid var(--ln);border-radius:14px;padding:11px 12px}
+.hp p{margin:0;font-size:11.5px;flex:1}
+.hp button{background:none;border:0;color:var(--or2);font:inherit;font-size:11.5px;font-weight:500;cursor:pointer}
+h2{font-size:17px;margin:2px 0 14px}
+.mv{display:flex;gap:11px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln)}
+.mi{width:38px;height:38px;border-radius:50%;background:var(--orL);color:var(--or2);display:grid;place-items:center;flex:0 0 auto}
+.mt{flex:1;min-width:0}.mt b{display:block;font-size:13px;font-weight:500}.mt small{font-size:10.5px;color:var(--mut)}
+.ma{font-size:13px;font-weight:600;white-space:nowrap}.ma.in{color:var(--ok)}
+.dl{font-size:10.5px;color:var(--mut);margin:14px 0 2px}
+.cc{border-radius:16px;padding:15px;color:#fff;background:linear-gradient(150deg,#F4732A,#DC4A0D);margin-bottom:12px}
+.cc.fz{background:linear-gradient(150deg,#6E7B85,#4A565F)}
+.cc .n{font-size:15px;letter-spacing:.14em;margin:18px 0 6px}
+.cc small{font-size:10.5px;opacity:.9;display:block}
+.cb{display:flex;gap:7px;margin-top:12px}
+.cb button{flex:1;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.16);color:#fff;border-radius:9px;padding:9px 4px;font:inherit;font-size:10.5px;cursor:pointer}
+.cb .m2{background:#fff;color:var(--or2);font-weight:600;border-color:#fff}
+.tb{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ln);padding:8px 4px calc(9px + env(safe-area-inset-bottom));background:#fff;flex:0 0 auto}
+.tb button{background:none;border:0;color:#9AA19E;display:flex;flex-direction:column;align-items:center;gap:3px;font:inherit;font-size:9px;cursor:pointer;padding:2px 0}
+.tb svg{width:22px;height:22px}
+.tb .on{color:var(--or2)}
+.ov{position:fixed;inset:0;background:rgba(16,18,17,.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.ov.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:420px;border-radius:22px 22px 0 0;padding:16px 18px calc(20px + env(safe-area-inset-bottom));max-height:90dvh;overflow:auto;animation:up .22s ease}
+@keyframes up{from{transform:translateY(30px)}to{transform:translateY(0)}}
+.shh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.shh h3{margin:0;font-size:16px}
+.xx{background:#F3F5F4;border:0;width:30px;height:30px;border-radius:50%;cursor:pointer;color:var(--mut);font-size:14px;flex:0 0 auto}
+.cta{width:100%;border:0;border-radius:12px;padding:14px;background:var(--or);color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;margin-top:6px}
+.cta:disabled{background:#E8DDD6;color:#A79B93}
+.gh{width:100%;border:0;background:none;color:var(--mut);font:inherit;font-size:12.5px;padding:12px;cursor:pointer}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-size:11px;color:var(--mut);margin-bottom:5px}
+.fld input,.fld select{width:100%;border:1px solid var(--ln);border-radius:10px;padding:12px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+.fld input:focus{outline:2px solid #F8C6A8;border-color:var(--or)}
+.opts{display:flex;gap:6px;margin-bottom:12px}
+.opt{flex:1;border:1px solid var(--ln);border-radius:9px;padding:9px 6px;font:inherit;font-size:11px;background:#fff;cursor:pointer;color:var(--mut)}
+.opt.on{border-color:var(--or);background:var(--orL);color:var(--or2);font-weight:500}
+.sum{border:1px solid var(--ln);border-radius:11px;padding:12px;margin-bottom:12px;font-size:12.5px}
+.sum div{display:flex;justify-content:space-between;padding:5px 0;gap:10px}
+.sum div span:first-child{color:var(--mut)}
+.sum .tot{border-top:1px solid var(--ln);margin-top:5px;padding-top:8px;font-weight:600}
+.nf{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--ln)}
+.nf .dot{width:7px;height:7px;border-radius:50%;background:var(--or);margin-top:6px;flex:0 0 auto}
+.nf b{font-size:12.5px;display:block;margin-bottom:2px}
+.nf small{font-size:10.5px;color:var(--mut)}
+.tk{text-align:center;padding:6px 0}
+.tk .code{font-family:ui-monospace,monospace;font-size:36px;letter-spacing:9px;font-weight:600;color:var(--or2);margin:10px 0 6px}
+.tk .bar{height:4px;background:#F1E7E0;border-radius:3px;overflow:hidden;margin:12px 24px}
+.tk .bar i{display:block;height:100%;background:var(--or);width:100%;transform-origin:left;animation:drain 30s linear forwards}
+@keyframes drain{to{transform:scaleX(0)}}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.a2{border:1px solid var(--ln);border-radius:12px;padding:13px;display:flex;flex-direction:column;gap:9px;cursor:pointer;font:inherit;text-align:left;color:var(--ink);font-size:11.5px;background:#fff}
+.a2 svg{color:var(--or2)}
+.ok{text-align:center;padding:10px 4px 4px}
+.ok .c{width:58px;height:58px;border-radius:50%;background:#E8F5EF;color:var(--ok);display:grid;place-items:center;margin:0 auto 12px}
+.ok h4{margin:0 0 6px;font-size:16px}
+.ok p{margin:0 0 14px;font-size:12px;color:var(--mut);line-height:1.4}
+.fw{perspective:1000px;height:210px;margin-bottom:14px}
+.fc{position:relative;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.8,.3,1)}
+.fc.fl{transform:rotateY(180deg)}
+.fa{position:absolute;inset:0;border-radius:15px;backface-visibility:hidden;padding:14px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(150deg,#F4732A,#DC4A0D)}
+.fa.bk{transform:rotateY(180deg);background:linear-gradient(150deg,#E45E18,#C4460A)}
+.fr{display:flex;justify-content:space-between;align-items:center}
+.flg{font-size:17px;font-weight:800;letter-spacing:-.8px}
+.fmr{font-size:11px;font-weight:700;font-style:italic}
+.fm{display:flex}.fm i{width:15px;height:15px;border-radius:50%;background:#fff;display:block}.fm i+i{margin-left:-6px;opacity:.6}
+.chp{width:34px;height:24px;border-radius:5px;background:linear-gradient(135deg,#F4DDB0,#C7A469)}
+.pn{font-family:ui-monospace,monospace;font-size:16.5px;letter-spacing:.06em}
+.fr.b small{display:block;font-size:7.5px;opacity:.8;text-transform:uppercase}
+.fr.b b{font-size:10px;letter-spacing:.05em}
+.strp{height:36px;background:#2A2E33;border-radius:4px;margin:-14px -14px 14px}
+.sg{background:#fff;color:#222;border-radius:4px;height:32px;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;font-family:ui-monospace,monospace;font-weight:700;letter-spacing:.12em}
+.sgl{font-size:9px;opacity:.85;margin-top:6px}
+.tt{position:fixed;left:50%;bottom:92px;transform:translate(-50%,12px);background:#171B19;color:#fff;font-size:12px;padding:10px 16px;border-radius:20px;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap;z-index:30;max-width:90vw}
+.tt.on{opacity:1;transform:translate(-50%,0)}
+.pill{position:fixed;right:calc(50% - 200px);bottom:calc(84px + env(safe-area-inset-bottom));background:#1A1D1B;color:#fff;border:0;border-radius:20px;padding:9px 13px;font:inherit;font-size:11px;cursor:pointer;z-index:8;opacity:.85;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+@media(max-width:460px){.pill{right:12px}}
+textarea.code{width:100%;height:200px;border:1px solid var(--ln);border-radius:10px;padding:9px;font-family:ui-monospace,monospace;font-size:10px;line-height:1.4;background:#FAFBFA;resize:vertical}
+[hidden]{display:none!important}
+</style>
+<div class="app">
+<header class="hd">
+ <div class="r1"><div class="lg">galicia</div>
+  <button class="bell" data-a="notifs" aria-label="Notificaciones">
+   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10.3 21a2 2 0 0 0 3.4 0"></path></svg>
+   <span class="bdg">8</span></button></div>
+ <div class="r2"><button class="av" data-a="perfil">M</button>
+  <div><div class="nm">Hola, Milena</div><div class="sb">Bienvenida a tu home banking</div></div></div>
+</header>
+
+<main id="main">
+ <section id="home">
+  <div class="cd">
+   <div class="tr"><span>CA $ ··· 1999-9</span>
+    <button class="ey" id="eye" data-a="eye" aria-label="Ocultar saldo">
+     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"></path><circle cx="12" cy="12" r="2.6"></circle></svg></button></div>
+   <div class="mn" id="bal">$ 1.425.557<sup>,35</sup></div>
+   <div class="cs">Caja de ahorro en pesos · Milena · disponible</div>
+  </div>
+
+  <div class="qs">
+   <button class="q" data-a="transfer"><span class="qi">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg></span><span>Transferir<br>dinero</span></button>
+   <button class="q" data-a="deposit"><span class="qi"><span class="nw">NUEVO</span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></span><span>Ingresar<br>dinero</span></button>
+   <button class="q" data-a="cash"><span class="qi">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="6" width="19" height="12" rx="2.5"></rect><circle cx="12" cy="12" r="2.6"></circle></svg></span><span>Extraer<br>efectivo</span></button>
+   <button class="q" data-a="cbu"><span class="qi">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="8" y="3" width="13" height="16" rx="2.5"></rect><path d="M3 7v12.5A1.5 1.5 0 0 0 4.5 21H16"></path></svg></span><span>Copiar<br>CBU</span></button>
+  </div>
+
+  <div class="pm">
+   <p><b>Ahora podés invertir en Fima Premium hasta las 00h.</b><br><button data-a="invertir">Invertir</button></p>
+   <div class="pmi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></div>
+  </div>
+
+  <div class="st">
+   <button class="stb" data-a="card" data-i="1"><span>Tu resumen está listo</span>
+    <span class="sb2">0997<span class="mc"><i></i><i></i></span></span></button>
+   <button class="stb" data-a="card" data-i="2"><span>Tu resumen está listo</span>
+    <span class="sb2">3318<span style="font-weight:700;font-style:italic">VISA</span></span></button>
+  </div>
+
+  <div class="sh">
+   <button class="s" data-a="invertir"><span class="sc"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7"></path></svg></span><span>Suscribir /<br>Rescatar</span></button>
+   <button class="s" data-a="pagar"><span class="sc"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg></span><span>Pagar<br>servicios</span></button>
+   <button class="s" data-a="token"><span class="sc"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="12" r="4.2"></circle><path d="M12.2 12H21M18 12v3.5M15 12v2.5"></path></svg></span><span>Ver Token<br>Galicia</span></button>
+   <button class="s" data-a="mas"><span class="sc"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v8M8 12h8" stroke-linecap="round"></path></svg></span><span>Más<br>accesos</span></button>
+  </div>
+
+  <div class="hp">
+   <svg width="24" height="20" viewBox="0 0 26 22" fill="none" stroke="#C9CFCC" stroke-width="1.6"><rect x="1" y="1" width="24" height="14" rx="3"></rect><path d="M9 15v5l5-5"></path></svg>
+   <p>Si tenés dudas, contactanos</p><button data-a="contacto">Ir</button>
+  </div>
+ </section>
+
+ <section id="movs" hidden="">
+  <h2>Movimientos</h2>
+  <div class="dl">Hoy</div>
+  <div class="mv"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="5" width="19" height="14" rx="3"></rect><path d="M2.5 10h19"></path></svg></span>
+   <div class="mt"><b>Coto</b><small>Hoy 18:22</small></div><span class="ma">− $ 801.843,00</span></div>
+  <div class="mv"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg></span>
+   <div class="mt"><b>Sueldo</b><small>Hoy 08:12</small></div><span class="ma in">+ $ 1.280.000,00</span></div>
+  <div class="dl">Ayer</div>
+  <div class="mv"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></span>
+   <div class="mt"><b>Transferencia a Lucía R.</b><small>Ayer 19:02</small></div><span class="ma">− $ 85.000,00</span></div>
+  <div class="mv"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg></span>
+   <div class="mt"><b>Fima Premium — rescate</b><small>Ayer 11:30</small></div><span class="ma in">+ $ 120.400,00</span></div>
+  <div class="dl">02/12</div>
+  <div class="mv"><span class="mi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg></span>
+   <div class="mt"><b>Edenor — servicios</b><small>02/12 10:05</small></div><span class="ma">− $ 18.900,00</span></div>
+ </section>
+
+ <section id="cards" hidden="">
+  <h2>Tarjetas</h2>
+  <div class="cc" id="cc1">
+   <div class="tr" style="color:#fff"><small>Mastercard · ARS</small><small id="st1">Activa</small></div>
+   <div class="n">•••• •••• •••• 0997</div>
+   <small>Resumen: $ 385.900,00 · vence 12/12</small>
+   <div class="cb"><button class="m2" data-a="card" data-i="1">Ver tarjeta</button><button data-a="resumen" data-i="1">Resumen</button><button data-a="freeze" data-i="1">Congelar</button></div>
+  </div>
+  <div class="cc" id="cc2">
+   <div class="tr" style="color:#fff"><small>Visa · ARS</small><small id="st2">Activa</small></div>
+   <div class="n">•••• •••• •••• 3318</div>
+   <small>Resumen: $ 214.300,00 · vence 15/12</small>
+   <div class="cb"><button class="m2" data-a="card" data-i="2">Ver tarjeta</button><button data-a="resumen" data-i="2">Resumen</button><button data-a="freeze" data-i="2">Congelar</button></div>
+  </div>
+ </section>
+</main>
+
+<nav class="tb">
+ <button class="on" data-t="home" data-a="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5.5 9.5V20h13V9.5"></path></svg><span>Inicio</span></button>
+ <button data-t="movs" data-a="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3"></path><path d="M20 16H7l3 3"></path></svg><span>Movimientos</span></button>
+ <button data-t="cards" data-a="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"></rect><path d="M2.5 10h19"></path></svg><span>Tarjetas</span></button>
+</nav>
+
+<div class="ov" id="ov"><div class="sheet" id="sh"></div></div>
+<div class="tt" id="tt"></div>
+<button class="pill" data-a="code">⤓ Obtener código</button>
+</div>
+
+<script>
+var SRC='<!doctype html>\n'+document.documentElement.outerHTML;
+var D={1:{b:'Mastercard',n:'4338 3000 0855 0997',e:'07/30',c:'788',t:'385.900,00'},2:{b:'Visa',n:'4023 6900 1122 3318',e:'04/29',c:'412',t:'214.300,00'}};
+var tt=document.getElementById('tt'),ov=document.getElementById('ov'),sh=document.getElementById('sh');
+function toast(m){tt.textContent=m;tt.classList.add('on');clearTimeout(window.k);window.k=setTimeout(function(){tt.classList.remove('on')},2000)}
+function openS(h){sh.innerHTML=h;ov.classList.add('on');sh.scrollTop=0}
+function closeS(){ov.classList.remove('on')}
+function head(t){return '<div class="shh"><h3>'+t+'</h3><button class="xx" data-a="close">✕</button></div>'}
+function go(v){['home','movs','cards'].forEach(function(x){document.getElementById(x).hidden=(x!==v)});
+ document.querySelectorAll('.tb button').forEach(function(b){b.classList.toggle('on',b.dataset.t===v)});
+ document.getElementById('main').scrollTop=0}
+function money(n){return '$ '+new Intl.NumberFormat('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n)}
+
+var tr={step:1,mode:'alias',dest:'',amt:''};
+function transfer(){
+ if(tr.step===1){
+  openS(head('Transferir dinero')+
+  '<div class="opts">'+[['alias','Alias'],['cbu','CBU'],['propia','Cuenta propia']].map(function(x){return '<button class="opt '+(tr.mode===x[0]?'on':'')+'" data-a="mode" data-m="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'+
+  '<div class="fld"><label>Destinatario</label><input id="dest" placeholder="Alias o CBU" value="'+tr.dest+'"></div>'+
+  '<button class="cta" data-a="tnext">Continuar</button><button class="gh" data-a="close">Cancelar</button>');
+ } else if(tr.step===2){
+  openS(head('Importe')+
+  '<div class="fld"><label>Desde</label><select><option>CA $ ··· 1999-9 — '+money(1425557.35)+'</option></select></div>'+
+  '<div class="fld"><label>Importe en pesos</label><input id="amt" inputmode="decimal" placeholder="0,00" value="'+tr.amt+'"></div>'+
+  '<div class="opts">'+[10000,25000,50000].map(function(v){return '<button class="opt" data-a="quick" data-v="'+v+'">$ '+new Intl.NumberFormat('es-AR').format(v)+'</button>'}).join('')+'</div>'+
+  '<button class="cta" data-a="tnext">Continuar</button><button class="gh" data-a="tback">Volver</button>');
+ } else if(tr.step===3){
+  var n=parseFloat((tr.amt||'0').replace(/\./g,'').replace(',','.'))||0;
+  openS(head('Confirmá la operación')+
+  '<div class="sum"><div><span>Destino</span><span>'+(tr.dest||'—')+'</span></div><div><span>Importe</span><span>'+money(n)+'</span></div><div><span>Comisión</span><span>$ 0,00</span></div><div class="tot"><span>Total</span><span>'+money(n)+'</span></div></div>'+
+  '<button class="cta" data-a="tconfirm">Confirmar transferencia</button><button class="gh" data-a="tback">Volver</button>');
+ } else {
+  openS('<div class="ok"><div class="c"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></div>'+
+  '<h4>Transferencia realizada</h4><p>Comprobante N° '+Math.floor(Math.random()*9e7+1e7)+'</p>'+
+  '<button class="cta" data-a="close">Volver al inicio</button></div>');
+ }
+}
+function doTransfer(){
+ var n=parseFloat((tr.amt||'0').replace(/\./g,'').replace(',','.'))||0;
+ var b=document.getElementById('bal'),cur=1425557.35-n;
+ b.innerHTML='$ '+new Intl.NumberFormat('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2}).format(cur).replace(/(,\d{2})$/,'<sup>$1</sup>');
+ tr.step=4;transfer();
+}
+function tokenCode(){return String(Math.floor(100000+Math.random()*900000))}
+function card(i){
+ var d=D[i],mk=i===1?'<span class="fm"><i></i><i></i></span>':'<span class="fmr">VISA</span>';
+ openS(head('Tarjeta '+d.b)+
+ '<div class="fw"><div class="fc" id="fc">'+
+  '<div class="fa"><div class="fr"><span class="flg">galicia</span>'+mk+'</div><span class="chp"></span>'+
+   '<div class="pn">'+d.n+'</div>'+
+   '<div class="fr b"><div><small>Titular</small><b>MILENA FLORENCIA QUIROS</b></div><div><small>Vence</small><b>'+d.e+'</b></div></div></div>'+
+  '<div class="fa bk"><div class="strp"></div><div class="sg">'+d.c+'</div><small class="sgl">Código de seguridad</small>'+
+   '<div class="fr"><span class="flg" style="font-size:13px">galicia</span><small style="font-size:9px">4338 · '+d.b+'</small></div></div>'+
+ '</div></div>'+
+ '<button class="cta" data-a="flip">Ver dorso</button>'+
+ '<button class="gh" data-a="copypan" data-p="'+d.n.replace(/ /g,'')+'">Copiar número</button>'+
+ '<button class="gh" data-a="close">Cerrar</button>');
+}
+document.addEventListener('click',function(e){
+ var el=e.target.closest('[data-a]');if(!el)return;
+ var a=el.dataset.a;
+ if(a==='tab'){go(el.dataset.t);return}
+ if(a==='close'){closeS();tr={step:1,mode:'alias',dest:'',amt:''};return}
+ if(a==='eye'){var b=document.getElementById('bal');if(b.dataset.h){b.innerHTML='$ 1.425.557<sup>,35</sup>';b.dataset.h=''}else{b.innerHTML='••••••';b.dataset.h='1'}return}
+ if(a==='cbu'){navigator.clipboard&&navigator.clipboard.writeText('0070199990000012345678');toast('CBU copiado');return}
+ if(a==='transfer'){tr={step:1,mode:'alias',dest:'',amt:''};transfer();return}
+ if(a==='mode'){tr.mode=el.dataset.m;transfer();return}
+ if(a==='quick'){tr.amt=new Intl.NumberFormat('es-AR').format(+el.dataset.v);transfer();return}
+ if(a==='tnext'){var dd=document.getElementById('dest'),aa=document.getElementById('amt');if(dd)tr.dest=dd.value;if(aa)tr.amt=aa.value;tr.step++;transfer();return}
+ if(a==='tback'){tr.step--;transfer();return}
+ if(a==='tconfirm'){doTransfer();return}
+ if(a==='card'){card(el.dataset.i);return}
+ if(a==='flip'){var f=document.getElementById('fc');f.classList.toggle('fl');el.textContent=f.classList.contains('fl')?'Ver frente':'Ver dorso';return}
+ if(a==='copypan'){navigator.clipboard&&navigator.clipboard.writeText(el.dataset.p);toast('Número copiado');return}
+ if(a==='freeze'){var i=el.dataset.i,c=document.getElementById('cc'+i),s=document.getElementById('st'+i);
+  c.classList.toggle('fz');var fz=c.classList.contains('fz');s.textContent=fz?'Congelada':'Activa';el.textContent=fz?'Descongelar':'Congelar';toast(fz?'Tarjeta congelada':'Tarjeta activada');return}
+ if(a==='resumen'){var d2=D[el.dataset.i];openS(head('Resumen '+d2.b+' '+d2.n.slice(-4))+
+  '<div class="sum"><div><span>Total a pagar</span><span>$ '+d2.t+'</span></div><div><span>Vencimiento</span><span>12/12</span></div><div><span>Pago mínimo</span><span>$ 46.308,00</span></div><div><span>Límite disponible</span><span>$ 514.100,00</span></div></div>'+
+  '<button class="cta" data-a="close">Pagar resumen</button><button class="gh" data-a="close">Cerrar</button>');return}
+ if(a==='notifs'){openS(head('Notificaciones')+
+  [['Consumo con tarjeta 0997','Hoy 18:22 · $ 801.843,00 en Coto'],['Se acreditó tu sueldo','Hoy 08:12'],['Tu resumen está listo','Ayer · vence 12/12'],['Token Galicia activo','28/11'],['Nuevo destinatario agendado','23/11 · Lucía R.'],['Cambio de clave exitoso','20/11']].map(function(n){return '<div class="nf"><span class="dot"></span><div><b>'+n[0]+'</b><small>'+n[1]+'</small></div></div>'}).join('')+
+  '<button class="gh" data-a="close">Cerrar</button>');return}
+ if(a==='perfil'){openS(head('Mi perfil')+'<p style="font-size:12.5px;color:#6E7673;line-height:1.6;margin:0">Milena Florencia Quiros<br>CUIT 27-33111222-4<br>Cliente desde 2019</p><button class="cta" data-a="close">Cerrar</button>');return}
+ if(a==='token'){openS(head('Token Galicia')+'<div class="tk"><p style="font-size:11.5px;color:#6E7673;margin:0">Código de un uso</p><div class="code">'+tokenCode()+'</div><div class="bar"><i></i></div><p style="font-size:10.5px;color:#6E7673">Válido 30 segundos</p></div><button class="gh" data-a="token">Generar otro</button>');return}
+ if(a==='cash'){openS(head('Extraer efectivo')+'<p style="font-size:12.5px;color:#6E7673;line-height:1.6;margin:0 0 6px">Generá un código para retirar sin tarjeta en cajeros Galicia.</p><button class="cta" data-a="token">Generar código</button>');return}
+ if(a==='deposit'){openS(head('Ingresar dinero')+['Depósito en sucursal','Rapipago y Pago Fácil','Transferencia por CBU'].map(function(x){return '<div class="nf"><span class="dot"></span><div><b>'+x+'</b><small>Disponible</small></div></div>'}).join('')+'<button class="gh" data-a="close">Cerrar</button>');return}
+ if(a==='invertir'){openS(head('Fima Premium')+'<p style="font-size:12.5px;color:#6E7673;line-height:1.6;margin:0 0 8px">Fondo money market en pesos, rescate en 24 h. TNA de referencia 34%.</p><div class="fld"><label>Importe</label><input inputmode="decimal" placeholder="0,00"></div><button class="cta" data-a="close">Suscribir</button>');return}
+ if(a==='pagar'){openS(head('Pagar servicios')+['Edenor','Metrogas','Aysa','Telecom'].map(function(x){return '<div class="nf"><span class="dot"></span><div><b>'+x+'</b><small>Último resumen</small></div></div>'}).join('')+'<button class="gh" data-a="close">Cerrar</button>');return}
+ if(a==='mas'){openS(head('Más accesos')+'<div class="g2">'+['Datos personales','Seguridad','Límites','Agenda','Préstamos','Sucursales','Beneficios','Salir'].map(function(x){return '<button class="a2" data-a="close">'+x+'</button>'}).join('')+'</div>');return}
+ if(a==='contacto'){openS(head('Contactanos')+'<p style="font-size:12.5px;color:#6E7673;line-height:1.7;margin:0">Chat 24 h desde la app<br>0800-333-1234<br>WhatsApp +54 9 11 5555-1234</p><button class="cta" data-a="close">Cerrar</button>');return}
+ if(a==='code'){openS(head('Copiar el código')+'<p style="font-size:11.5px;color:#6E7673;line-height:1.5;margin:0 0 8px">Seleccioná todo, copiá y pegá en el Bloc de notas. Guardá como <b>index.html</b> con el tipo en "Todos los archivos".</p><textarea class="code" id="ta" readonly></textarea><button class="cta" data-a="sel">Seleccionar todo</button><button class="gh" data-a="dl">Descargar archivo</button>');document.getElementById('ta').value=SRC;return}
+ if(a==='sel'){var ta=document.getElementById('ta');ta.focus();ta.select();toast('Copiá con Ctrl+C');return}
+ if(a==='dl'){var b2=new Blob([SRC],{type:'text/html'}),u=URL.createObjectURL(b2),an=document.createElement('a');an.href=u;an.download='index.html';document.body.appendChild(an);an.click();an.remove();toast('Si no baja, usá Seleccionar todo');return}
+});
+ov.onclick=function(e){if(e.target.id==='ov')closeS()};
+</script></div></body></html>
